@@ -1,0 +1,44 @@
+[
+  {
+    "table_name": "users"
+  },
+  {
+    "table_name": "patients"
+  },
+  {
+    "table_name": "appointments"
+  },
+  {
+    "table_name": "recordings"
+  },
+  {
+    "table_name": "activity_logs"
+  },
+  {
+    "table_name": "notes"
+  },
+  {
+    "table_name": "note_templates"
+  },
+  {
+    "table_name": "dsm5_disorders"
+  },
+  {
+    "table_name": "medical_history"
+  },
+  {
+    "table_name": "medications"
+  },
+  {
+    "table_name": "dsm5_bookmarks"
+  },
+  {
+    "table_name": "treatment_plans"
+  },
+  {
+    "table_name": "diagnoses"
+  },
+  {
+    "table_name": "user_settings"
+  }
+]
