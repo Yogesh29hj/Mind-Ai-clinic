@@ -60,23 +60,31 @@ router.post('/summarize', async (req, res) => {
     }
 
     try {
+        console.log('📝 Attempting to summarize notes...');
         const completion = await openai.chat.completions.create({
-            model: "gpt-4-turbo-preview", // or gpt-3.5-turbo
+            model: "gpt-4o-mini", // Stable and cost-effective model
             messages: [
                 { role: "system", content: "You are a clinical assistant. Summarize the following therapy session notes into a professional clinical format (SOAP note style)." },
                 { role: "user", content: notes }
             ],
             temperature: 0.7,
+            max_tokens: 1000
         });
 
+        console.log('✅ Summary generated successfully');
         res.json({
             summary: completion.choices[0].message.content,
             usage: completion.usage
         });
 
     } catch (error) {
-        console.error('OpenAI Summarize Error:', error);
-        res.status(500).json({ message: 'Summarization failed', error: error.message });
+        console.error('❌ OpenAI Summarize Error:', error.message);
+        console.error('Full error:', error);
+        res.status(500).json({
+            message: 'Summarization failed',
+            error: error.message,
+            details: error.response?.data || 'No additional details'
+        });
     }
 });
 
@@ -90,22 +98,30 @@ router.post('/dsm-insight', async (req, res) => {
     }
 
     try {
+        console.log('🧠 Analyzing symptoms for DSM-5 insights...');
         const completion = await openai.chat.completions.create({
-            model: "gpt-4-turbo-preview",
+            model: "gpt-4o-mini",
             messages: [
                 { role: "system", content: "You are a DSM-5 expert. Analyze the provided symptoms and suggest top 3 potential DSM-5 disorders with their diagnostic codes. Return valid JSON only: { 'suggestions': [{ 'name': '', 'code': '', 'reason': '' }] }" },
                 { role: "user", content: symptoms }
             ],
             response_format: { type: "json_object" },
             temperature: 0.3,
+            max_tokens: 800
         });
 
         const result = JSON.parse(completion.choices[0].message.content);
+        console.log('✅ DSM-5 analysis completed');
         res.json(result);
 
     } catch (error) {
-        console.error('OpenAI DSM Insight Error:', error);
-        res.status(500).json({ message: 'Analysis failed', error: error.message });
+        console.error('❌ OpenAI DSM Insight Error:', error.message);
+        console.error('Full error:', error);
+        res.status(500).json({
+            message: 'Analysis failed',
+            error: error.message,
+            details: error.response?.data || 'No additional details'
+        });
     }
 });
 

@@ -1,4 +1,4 @@
-# DynaCare - AI-Powered Mental Health Management System
+# MindSync AI - AI-Powered Mental Health Management System
 
 A comprehensive React Native mobile application for psychiatric practice management with AI-powered clinical insights.
 
@@ -106,7 +106,7 @@ The APK will be at: `android/app/build/outputs/apk/release/app-release.apk`
 ## Project Structure
 
 ```
-DynaCare-APP/
+MindSync-AI/
 ├── backend/                 # Node.js backend
 │   ├── routes/             # API routes
 │   ├── middleware/         # Authentication middleware
